@@ -1,6 +1,6 @@
 @use "variables" as *;
 
-/* Common styles for the Players page and Towns page */
+/* Common styles for the Players page and Parties page */
 
 .container-grid {
     display: grid;
@@ -47,7 +47,7 @@
         }
 
         h2 {
-            // Font sizes are set in players.scss or towns.js. Town font size is dynamic.
+            // Font sizes are set in players.scss or parties.js. Party font size is dynamic.
             margin: 0;
             font-weight: bold;
         }

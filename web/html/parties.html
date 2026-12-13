@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Parties - TEAW{% endblock %}
+{% block content %}
+
+<div class="header">
+    <h1>Parties</h1>
+
+    <div class="separator"></div>
+    <h2>Sort by:</h2>
+    <select id="sort-select">
+        <option value="a-z-grouped">A to Z Grouped</option>
+        <option value="active-a-z">Active First</option>
+        <option value="old-new">Oldest to Newest</option>
+    </select>
+
+    <input class="search" type="text" id="party-search" autocomplete="off" spellcheck="false" placeholder="&#x1F50D; Search">
+</div>
+
+<div class="container-grid">
+    <div class="search-not-found-msg" id="no-parties-found" style="display: none;">Your search did not match any parties</div>
+</div>
+
+<div class="info-bubble-container">
+    <!-- <div class="info-bubble" title="A party is considered active if at least 30% of its members have logged on in the last 14 days.">
+        <b><span id="active-parties" class="mono-font">00</span></b> Active parties
+    </div> -->
+    <div class="info-bubble"><b><span id="total-parties" class="mono-font">00</span></b> Total parties</div>
+    <div class="separator"></div>
+
+    <div class="info-bubble" title="A nation is considered active if at least 1 of its parties is active.">
+        <b><span id="active-nations" class="mono-font">00</span></b> Active nations
+    </div>
+</div>
+
+<link rel="stylesheet" type="text/css" href="/css/players-parties_common.css">
+<link rel="stylesheet" type="text/css" href="/css/parties.css">
+<script src="/js/parties.js"></script>
+
+{% endblock %}

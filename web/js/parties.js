@@ -256,7 +256,7 @@ const updateRate = 30_000;
 async function getTowns() {
     const towns = [];
     try {
-        const response = await fetch("/api/towns");
+        const response = await fetch("/api/parties");
         const data = await response.json();
 
         data.forEach(town => {
@@ -319,7 +319,7 @@ function updateInfoBubbles() {
 
     const totalMoneyBubble = document.getElementById("total-money");    // Includes towns and nations
 
-    fetch("/api/towns_misc")
+    fetch("/api/parties_misc")
         .then(response => response.json())
         .then(data => {
             activeTownsBubble.innerHTML = data.active_towns.toLocaleString();

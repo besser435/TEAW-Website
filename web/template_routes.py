@@ -53,9 +53,9 @@ def chat():
 def kills():
     return render_template("kills.html")
 
-@template_routes.route("/towns")
-def towns():
-    return render_template("towns.html")
+@template_routes.route("/parties")
+def parties():
+    return render_template("parties.html")
 
 @template_routes.route("/stats")
 def stats():
