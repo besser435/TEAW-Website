@@ -137,10 +137,9 @@
 }
 
 /* Highlight text for searches */
-.highlight {
+::highlight(search-highlight) {
     background-color: yellow;
     color: black;
-    font-weight: bold;
 }
 
 .search-not-found-msg {
