@@ -63,16 +63,21 @@ function updateStatus() {
         .then(data => {
             const onlineCount = document.getElementById("online-count");
             const statusLight = document.getElementById("nav-status-light");
-            lastStatusData = data;
+            failureCount = 0;
 
             if (data.status === "ok") {
                 statusLight.dataset.state = "green";
                 onlineCount.textContent = `${data.online_players} player${data.online_players === 1 ? '' : 's'} online`;
-                failureCount = 0;
             } else {
                 statusLight.dataset.state = "red";
-                const offlineMinutes = Math.max(data.last_players_update_age, data.last_chat_update_age);
-                lastUpdateMinsAgo = offlineMinutes
+
+                // Calculate how long ago the heartbeat was received
+                const lastUpdate = Number(data.last_update);
+
+                const ageSeconds = Math.max(0, Math.floor(Date.now() / 1000 - lastUpdate));
+                const offlineMinutes = Math.floor(ageSeconds / 60);
+
+                lastUpdateMinsAgo = offlineMinutes;
                 onlineCount.textContent = `Last update ${offlineMinutes}m ago`;
             }
         })
@@ -83,10 +88,8 @@ function updateStatus() {
             // Sometimes the browser puts the tab to sleep or the network is unstable, so we give it a few chances
             if (failureCount > 5) {
                 statusLight.dataset.state = "red";
-                
                 const onlineCount = document.getElementById("online-count");
-                const minutesSinceUpdate = Math.floor((Date.now() - lastSuccessfulUpdate) / 60_000);
-                onlineCount.textContent = `Offline for ${minutesSinceUpdate}m`;
+                onlineCount.textContent = `Offline`;
             }
         });
 }

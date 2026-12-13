@@ -7,7 +7,7 @@ import os
 import json
 import uuid
 
-from config import log, TEAW_DB_FILE, STATS_DB_FILE, PLAYER_FACE_SKIN_DIR
+from config import log, TAPI_DB_FILE, PLAYER_FACE_SKIN_DIR
 
 stats_routes = Blueprint("stats_blueprint", __name__)
 
@@ -54,7 +54,7 @@ def get_stats_leaderboard(stat):
         stat_translation = AVAILABLE_GENERAL_STATS[stat]
 
         # We should really join the stats.db and teaw.db into one database
-        with sqlite3.connect(STATS_DB_FILE) as stats_conn, sqlite3.connect(TEAW_DB_FILE) as teaw_conn:
+        with sqlite3.connect(STATS_DB_FILE) as stats_conn, sqlite3.connect(TAPI_DB_FILE) as teaw_conn:
             stats_cursor = stats_conn.cursor()
             teaw_cursor = teaw_conn.cursor()
 
@@ -99,7 +99,7 @@ def get_stats_leaderboard(stat):
 # Custom stats
 def get_playtime_death_ratio():
     try:
-        with sqlite3.connect(STATS_DB_FILE) as stats_conn, sqlite3.connect(TEAW_DB_FILE) as teaw_conn:
+        with sqlite3.connect(STATS_DB_FILE) as stats_conn, sqlite3.connect(TAPI_DB_FILE) as teaw_conn:
             stats_cursor = stats_conn.cursor()
             teaw_cursor = teaw_conn.cursor()
             
@@ -152,7 +152,7 @@ def get_playtime_death_ratio():
 
 def get_colonthree_usages():
     try:
-        with sqlite3.connect(TEAW_DB_FILE) as teaw_conn:
+        with sqlite3.connect(TAPI_DB_FILE) as teaw_conn:
             teaw_cursor = teaw_conn.cursor()
             teaw_cursor.execute("""
                 SELECT c.sender_uuid,

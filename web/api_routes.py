@@ -8,7 +8,7 @@ import os
 import json
 import uuid
 
-from config import log, TEAW_DB_FILE, STATS_DB_FILE, PLAYER_BODY_SKIN_DIR, PLAYER_FACE_SKIN_DIR
+from config import log, TAPI_DB_FILE, PLAYER_BODY_SKIN_DIR, PLAYER_FACE_SKIN_DIR
 from config import SHOWCASE_SUBMISSIONS_DIR, SHOWCASE_IMAGES_DIR
 
 api_routes = Blueprint("api_blueprint", __name__)
@@ -16,8 +16,6 @@ api_routes = Blueprint("api_blueprint", __name__)
 ALLOWED_TAGS = []
 ALLOWED_ATTRIBUTES = {}
 
-
-# NOTE: Routes only return the required data for each page, not every column in the database.
 
 # Status
 @api_routes.route("/api")
@@ -27,34 +25,33 @@ def api():
 @api_routes.route("/api/status")
 def get_status():
     try:
-        with sqlite3.connect(TEAW_DB_FILE) as conn:
+        with sqlite3.connect(TAPI_DB_FILE) as conn:
             cursor = conn.cursor()
 
             # Check if the data is up to date
             cursor.execute("""
-                SELECT variable, value
+                SELECT value
                 FROM variables
-                WHERE variable IN ('last_players_update', 'last_chat_update')
+                WHERE variable = 'tapi_heartbeat_utc'
             """)
-            result = dict(cursor.fetchall())
+            heartbeat_result = cursor.fetchone()
 
             # Count online players (those with online_duration > 0)
             cursor.execute("""
-                SELECT COUNT(*) 
-                FROM players 
+                SELECT COUNT(*)
+                FROM players
                 WHERE online_duration > 0
             """)
             online_players_count = cursor.fetchone()[0]
+            
+        try:
+            heartbeat = int(heartbeat_result[0]) if heartbeat_result else None
+        except (TypeError, ValueError):
+            heartbeat = None
 
-        last_players_update = int(result.get("last_players_update", 0))
-        last_chat_update = int(result.get("last_chat_update", 0))
+        current_time = int(time.time())
 
-        current_time = int(time.time()) * 1000
-
-        players_update_age = (current_time - last_players_update) // 60000
-        chat_update_age = (current_time - last_chat_update) // 60000
-
-        if players_update_age < 5 and chat_update_age < 5:  # NOTE THIS IS IN MINUTES!!!!
+        if heartbeat is not None and current_time - heartbeat <= 120:
             status = "ok"
         else:
             status = "stale"
@@ -62,9 +59,9 @@ def get_status():
         return {
             "status": status,
             "online_players": online_players_count,
-            "last_players_update_age": players_update_age,
-            "last_chat_update_age": chat_update_age,
+            "last_update": heartbeat
         }, 200
+    
     except Exception:
         log.error(f"Internal error getting `status`: {traceback.format_exc()}")
         return {"error": "internal error"}, 500
@@ -74,7 +71,7 @@ def get_status():
 @api_routes.route("/api/players")
 def get_all_players():
     try:
-        with sqlite3.connect(TEAW_DB_FILE) as conn:
+        with sqlite3.connect(TAPI_DB_FILE) as conn:
             conn.row_factory = sqlite3.Row
             cursor = conn.cursor()
 
@@ -111,27 +108,27 @@ def get_all_players():
         log.error(f"Internal error getting `players`: {traceback.format_exc()}")
         return {"error": "internal error"}, 500
 
-@api_routes.route("/api/uuid_to_name/<uuid>")   # Only used on USAI fishing page
-def get_name_from_uuid(uuid):
-    try:
-        with sqlite3.connect(TEAW_DB_FILE) as conn:
-            cursor = conn.cursor()
+# @api_routes.route("/api/uuid_to_name/<uuid>")   # Only used on USAI fishing page
+# def get_name_from_uuid(uuid):
+#     try:
+#         with sqlite3.connect(TEAW_DB_FILE) as conn:
+#             cursor = conn.cursor()
 
-            cursor.execute("SELECT name FROM players WHERE uuid = ?", (uuid,))
-            result = cursor.fetchone()
+#             cursor.execute("SELECT name FROM players WHERE uuid = ?", (uuid,))
+#             result = cursor.fetchone()
 
-        if result:
-            return result[0], 200
-        else:
-            return {"error": "player not found"}, 404
-    except Exception:
-        log.error(f"Internal error getting `uuid_to_name`: {traceback.format_exc()}")
-        return {"error": "internal error"}, 500
+#         if result:
+#             return result[0], 200
+#         else:
+#             return {"error": "player not found"}, 404
+#     except Exception:
+#         log.error(f"Internal error getting `uuid_to_name`: {traceback.format_exc()}")
+#         return {"error": "internal error"}, 500
 
 @api_routes.route("/api/players_misc")
 def get_players_misc():
     try:
-        with sqlite3.connect(TEAW_DB_FILE) as conn:
+        with sqlite3.connect(TAPI_DB_FILE) as conn:
             cursor = conn.cursor()
 
             cursor.execute("SELECT COUNT(*) FROM players")
@@ -163,7 +160,7 @@ def get_players_misc():
 @api_routes.route("/api/towns")
 def get_all_towns():
     try:
-        with sqlite3.connect(TEAW_DB_FILE) as conn:
+        with sqlite3.connect(TAPI_DB_FILE) as conn:
             conn.row_factory = sqlite3.Row
             cursor = conn.cursor()
 
@@ -205,7 +202,7 @@ def get_all_towns():
 @api_routes.route("/api/towns_misc")
 def get_towns_misc():
     try:
-        with sqlite3.connect(TEAW_DB_FILE) as conn:
+        with sqlite3.connect(TAPI_DB_FILE) as conn:
             cursor = conn.cursor()
 
             # Towns count
@@ -264,7 +261,7 @@ def get_chat_messages():
         if oldest_message_id and newest_message_id:
             return {"error": "invalid request: multiple args present"}, 400
 
-        with sqlite3.connect(TEAW_DB_FILE) as conn:
+        with sqlite3.connect(TAPI_DB_FILE) as conn:
             conn.row_factory = sqlite3.Row
             cursor = conn.cursor()
             
@@ -317,7 +314,7 @@ def get_chat_messages():
 @api_routes.route("/api/chat_misc")
 def get_chat_misc():
     try:
-        with sqlite3.connect(TEAW_DB_FILE) as conn:
+        with sqlite3.connect(TAPI_DB_FILE) as conn:
             cursor = conn.cursor()
 
             cursor.execute("SELECT COUNT(*) FROM chat")
@@ -355,7 +352,7 @@ def get_kill_history():
         if oldest_kill_id and newest_kill_id:
             return {"error": "invalid request: multiple args present"}, 400
 
-        with sqlite3.connect(TEAW_DB_FILE) as conn:
+        with sqlite3.connect(TAPI_DB_FILE) as conn:
             conn.row_factory = sqlite3.Row
             cursor = conn.cursor()
             
@@ -403,7 +400,7 @@ def get_kill_history():
 @api_routes.route("/api/kills_misc")
 def get_kills_misc():
     try:
-        with sqlite3.connect(TEAW_DB_FILE) as conn:
+        with sqlite3.connect(TAPI_DB_FILE) as conn:
             cursor = conn.cursor()
 
             cursor.execute("SELECT COUNT(*) FROM kills")

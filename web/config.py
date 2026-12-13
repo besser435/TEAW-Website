@@ -12,8 +12,7 @@ log_level = logging.INFO
 
 LOG_FILE = "../logs/webserver.log"
 
-TEAW_DB_FILE = "../db/teaw.db"
-STATS_DB_FILE = "../db/stats.db"
+TAPI_DB_FILE = "../db/tapi.db"
 
 PLAYER_BODY_SKIN_DIR = "../db/player_body_skins/"
 PLAYER_FACE_SKIN_DIR = "../db/player_face_skins/"
