@@ -77,53 +77,41 @@ def get_all_players():
 
             cursor.execute("""
                 SELECT 
-                    uuid, 
-                    name, 
-                    online_duration, 
-                    afk_duration, 
-                    town_name, 
-                    nation_name,
-                    last_online,
+                    p.uuid,
+                    p.name,
+                    p.online_duration,
+                    p.afk_duration,
+                    op.name AS party_name,
+                    p.last_online,
                     CASE 
-                        WHEN online_duration > 0 AND afk_duration > 0 THEN 'afk'
-                        WHEN online_duration > 0 THEN 'online'
+                        WHEN p.online_duration > 0 AND p.afk_duration > 0 THEN 'afk'
+                        WHEN p.online_duration > 0 THEN 'online'
                         ELSE 'offline'
                     END AS status
-                FROM players
-                ORDER BY    -- Online first, then AFK, then offline.
+                FROM players p
+                LEFT JOIN opac_parties op ON EXISTS (
+                    SELECT 1
+                    FROM json_each(op.members_json)
+                    WHERE value = p.uuid
+                )
+                ORDER BY
                     CASE 
-                        WHEN online_duration > 0 AND afk_duration = 0 THEN 1
-                        WHEN online_duration > 0 AND afk_duration > 0 THEN 2
+                        WHEN p.online_duration > 0 AND p.afk_duration = 0 THEN 1
+                        WHEN p.online_duration > 0 AND p.afk_duration > 0 THEN 2
                         ELSE 3
                     END,
                     CASE 
-                        WHEN online_duration > 0 AND afk_duration = 0 THEN -online_duration
-                        ELSE last_online
+                        WHEN p.online_duration > 0 AND p.afk_duration = 0 THEN -p.online_duration
+                        ELSE p.last_online
                     END DESC
             """)
             players = [dict(row) for row in cursor.fetchall()]
 
         return jsonify(players), 200
+
     except Exception:
         log.error(f"Internal error getting `players`: {traceback.format_exc()}")
         return {"error": "internal error"}, 500
-
-# @api_routes.route("/api/uuid_to_name/<uuid>")   # Only used on USAI fishing page
-# def get_name_from_uuid(uuid):
-#     try:
-#         with sqlite3.connect(TEAW_DB_FILE) as conn:
-#             cursor = conn.cursor()
-
-#             cursor.execute("SELECT name FROM players WHERE uuid = ?", (uuid,))
-#             result = cursor.fetchone()
-
-#         if result:
-#             return result[0], 200
-#         else:
-#             return {"error": "player not found"}, 404
-#     except Exception:
-#         log.error(f"Internal error getting `uuid_to_name`: {traceback.format_exc()}")
-#         return {"error": "internal error"}, 500
 
 @api_routes.route("/api/players_misc")
 def get_players_misc():
@@ -135,21 +123,17 @@ def get_players_misc():
             total_players = cursor.fetchone()[0]
 
             # A player is considered active if they've logged in within the last 14 days
-            fourteen_days_ago_ms = (int(time.time()) - (14 * 24 * 60 * 60)) * 1000
+            fourteen_days_ago = (int(time.time()) - (14 * 24 * 60 * 60))
             cursor.execute("""
                 SELECT COUNT(*)
                 FROM players
                 WHERE last_online >= ?
-            """, (fourteen_days_ago_ms,))
+            """, (fourteen_days_ago,))
             active_players = cursor.fetchone()[0]
-
-            cursor.execute("SELECT SUM(balance) FROM players")
-            total_money = int(cursor.fetchone()[0]) or 0
 
         return {
             "total_players": total_players,
-            "active_players": active_players,
-            "total_money": total_money,
+            "active_players": active_players
         }, 200
     except Exception:
         log.error(f"Internal error getting `players_misc`: {traceback.format_exc()}")
