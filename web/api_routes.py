@@ -140,98 +140,57 @@ def get_players_misc():
         return {"error": "internal error"}, 500
 
 
-# Towns
-@api_routes.route("/api/towns")
-def get_all_towns():
+# Parties
+@api_routes.route("/api/parties")
+def get_all_parties():
     try:
         with sqlite3.connect(TAPI_DB_FILE) as conn:
             conn.row_factory = sqlite3.Row
             cursor = conn.cursor()
 
-            # TODO: sort by:
-            # A-Z nation > A-Z town name within the nation group > A-Z town name outside of a nation/
-            # Activity status will not matter for now.
-
             cursor.execute("""
-                SELECT 
-                    t.uuid, 
-                    t.name, 
-                    t.mayor, 
-                    t.nation_name, 
-                    t.founded, 
-                    t.is_active, 
-                    t.color_hex AS town_color,
-                    t.spawn_loc_x AS spawn_x,
-                    t.spawn_loc_z AS spawn_z,
-                    t.spawn_loc_y AS spawn_y,
-                    n.color_hex AS nation_color
-                FROM towns t
-                LEFT JOIN nations n ON t.nation_name = n.name
-                ORDER BY 
-                    CASE 
-                        WHEN t.nation = '' THEN 2    -- Towns without nations come later
-                        ELSE 1                       -- Towns with nations come first
-                    END,
-                    t.nation_name ASC,  -- Sort by nation name (alphabetical)
-                    t.name ASC          -- Sort by town name within the group
+                SELECT
+                    op.uuid,
+                    op.name,
+                    p.name AS owner_name,
+                    op.member_count,
+                    op.claim_count,
+                    op.anchor_claims_json,
+                    op.color,
+                    op.first_observed
+                FROM opac_parties op
+                LEFT JOIN players p ON op.owner_uuid = p.uuid
+                ORDER BY op.name COLLATE NOCASE ASC
             """)
 
-            towns = [dict(row) for row in cursor.fetchall()]
+            parties = [dict(row) for row in cursor.fetchall()]
 
-        return jsonify(towns), 200
+        return jsonify(parties), 200
+
     except Exception:
-        log.error(f"Internal error getting `towns`: {traceback.format_exc()}")
+        log.error(f"Internal error getting `parties`: {traceback.format_exc()}")
         return {"error": "internal error"}, 500
 
-@api_routes.route("/api/towns_misc")
-def get_towns_misc():
+@api_routes.route("/api/parties_misc")
+def get_parties_misc():
     try:
         with sqlite3.connect(TAPI_DB_FILE) as conn:
             cursor = conn.cursor()
 
-            # Towns count
-            cursor.execute("SELECT COUNT(*) FROM towns")
-            total_towns = cursor.fetchone()[0]
+            # Total parties
+            cursor.execute("SELECT COUNT(*) FROM opac_parties")
+            total_parties = cursor.fetchone()[0]
 
-            # Active towns count
-            cursor.execute("""
-                SELECT COUNT(*)
-                FROM towns
-                WHERE is_active == 1
-            """)
-            active_towns = cursor.fetchone()[0]
-
-            # Money total
-            cursor.execute("""
-                SELECT 
-                    (SELECT COALESCE(SUM(balance), 0) FROM towns) +
-                    (SELECT COALESCE(SUM(balance), 0) FROM nations)
-                AS total_balance
-            """)
-            total_money = int(cursor.fetchone()[0])
-
-            # Nations count
-            cursor.execute("SELECT COUNT(*) FROM nations")
-            total_nations = cursor.fetchone()[0]
-
-            # Active nations (at least one active town)
-            cursor.execute("""
-                SELECT COUNT(DISTINCT n.uuid)
-                FROM nations n
-                INNER JOIN towns t ON t.nation_name = n.name
-                WHERE t.is_active = 1
-            """)
-            active_nations = cursor.fetchone()[0]
+            # Active parties (not implemented yet)
+            active_parties = None
 
         return {
-            "total_towns": total_towns,
-            "active_towns": active_towns,
-            "total_nations": total_nations,
-            "active_nations": active_nations,
-            "total_money": total_money
+            "total_parties": total_parties,
+            "active_parties": active_parties
         }, 200
+
     except Exception:
-        log.error(f"Internal error getting `towns_misc`: {traceback.format_exc()}")
+        log.error(f"Internal error getting `parties_misc`: {traceback.format_exc()}")
         return {"error": "internal error"}, 500
 
 

@@ -22,7 +22,6 @@ class Player {
     }
 
     createCard() {
-        // Google HTML template if you forget what this is. The card HTML is now actually in the HTML file
         const template = document.getElementById("player-card-template");
 
         this.card = template.content.firstElementChild.cloneNode(true);

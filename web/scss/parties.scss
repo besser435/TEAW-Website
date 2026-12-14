@@ -7,9 +7,12 @@
     margin: 12px;
     margin-right: 15px;
     border-radius: 2rem;
-    opacity: 60%;
+    opacity: 50%;
+}
 
-    border: 0.2em solid;
+// JS should override this, remove this when the size bug is fixed
+.card-container h2 {
+    font-size: 1.5em;
 }
 
 .card-container {
