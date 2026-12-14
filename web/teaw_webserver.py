@@ -1,8 +1,6 @@
 import os
 import subprocess
 import sys
-import atexit
-import signal
 import socket
 from flask import Flask
 from flask_cors import CORS
@@ -82,4 +80,4 @@ if __name__ == "__main__":
 
     # Run in debug mode if this file is being run.
     # Otherwise run `app` from a WSGI server.
-    app.run(debug=True, host=host_ip, port=1851)
+    app.run(debug=True, host=host_ip, port=1852)
