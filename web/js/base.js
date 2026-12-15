@@ -72,9 +72,9 @@ function updateStatus() {
                 statusLight.dataset.state = "red";
 
                 // Calculate how long ago the heartbeat was received
-                const lastUpdate = Number(data.last_update);
+                const heartbeat = Number(data.heartbeat);
 
-                const ageSeconds = Math.max(0, Math.floor(Date.now() / 1000 - lastUpdate));
+                const ageSeconds = Math.max(0, Math.floor(Date.now() / 1000 - heartbeat));
                 const offlineMinutes = Math.floor(ageSeconds / 60);
 
                 lastUpdateMinsAgo = offlineMinutes;

@@ -59,7 +59,7 @@ def get_status():
         return {
             "status": status,
             "online_players": online_players_count,
-            "last_update": heartbeat
+            "heartbeat": heartbeat
         }, 200
     
     except Exception:
