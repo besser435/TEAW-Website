@@ -7,8 +7,3 @@ Go to Security > WAF > Rate limiting rules
 There is also a challenge set up for /showcase/submit before it loads.
 This is bad, as it only protects the page, not the actual API endpoint.
 Go to Security > WAF > Custom rules
-
-# Caches
-There is a yolo cache everything rule with a TTL of 3 days. CF seems smart enough to not cache things like json, so the
-API should be fine. When deploying new versions it will be a good idea to purge the cache. 
-This is the lazy manual way, but whatever.
