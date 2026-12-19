@@ -1,9 +1,3 @@
-# FOR TAPI v2:
-It should be a server side mod that updates an SQLite DB directly. This would allow for better data synchronization,
-and would allow us to completely cut out the DB updater scripts. The website would live on the server, and just
-read from the database directly. 
-
-
 # [TEAW-Website](https://toendallwars.org/)
 Welcome to the Git repo for the ToEndAllWars website! Here is the place to find source code, post issues, and submit pull requests. 
 We gladly welcome community contributions, we just ask that you test them first. 
@@ -47,6 +41,9 @@ To deploy the server, run the `run_prod.sh` script with Bash. This will take the
 The `db_updater.py` and `stats_updater.py` processes need to be started, so the databases are updated. It is best to use 
 [tmux](https://github.com/tmux/tmux?tab=readme-ov-file#welcome-to-tmux) to open and keep running the DB updaters and the webserver.
 
-Alternatively, you can use the [create_session.sh](https://github.com/besser435/TEAW-Website/blob/dev/create_session.sh)script to manage the tmux windows and start the tasks. The files can also be ran as processes.
+Alternatively, you can use the [create_session.sh](https://github.com/besser435/TEAW-Website/blob/dev/create_session.sh) script to manage the tmux windows and start the tasks. The files can also be ran as processes.
 
 (yes I know tmux is not a proper process management tool, but it works well)
+
+## Cloudflare notes
+We use Cloudflare for a lot of stuff. It has some special considerations, those are noted in [docs/cloudflare.txt](docs/cloudflare.txt)
