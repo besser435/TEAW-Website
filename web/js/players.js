@@ -22,7 +22,6 @@ class Player {
     }
 
     createCard() {
-        // Google HTML template if you forget what this is. The card HTML is now actually in the HTML file
         const template = document.getElementById("player-card-template");
 
         this.card = template.content.firstElementChild.cloneNode(true);
@@ -33,11 +32,8 @@ class Player {
         this.nameElement = this.card.querySelector(".player-name");
         this.statusElement = this.card.querySelector(".player-status");
 
-        this.nationElement = this.card.querySelector(".nation-name");
-        this.nationText = this.nationElement.querySelector("span");
-
-        this.townElement = this.card.querySelector(".town-name");
-        this.townText = this.townElement.querySelector("span");
+        this.partyElement = this.card.querySelector(".party-name");
+        this.partyText = this.partyElement.querySelector("span");
 
         this.statusLight = this.card.querySelector(".status-light");
     }
@@ -47,8 +43,7 @@ class Player {
         this.name = data.name;
         this.online_duration = Number(data.online_duration) || 0;
         this.afk_duration = Number(data.afk_duration) || 0;
-        this.town_name = normalizeName(data.town_name);
-        this.nation_name = normalizeName(data.nation_name);
+        this.party_name = data.party_name;
         this.last_online = Number(data.last_online) || 0;
         this.status = data.status;
 
@@ -66,12 +61,9 @@ class Player {
         this.statusElement.title = new Date(this.last_online).toLocaleString();
         this.statusLight.dataset.state = getStatusColor(this);
 
-        // Town and nation
-        this.nationText.textContent = this.nation_name || "";
-        this.nationElement.style.display = this.nation_name ? "" : "none";
-
-        this.townText.textContent = this.town_name || "";
-        this.townElement.style.display = this.town_name ? "" : "none";
+        // Party
+        this.partyText.textContent = this.party_name || "";
+        this.partyElement.style.display = this.party_name ? "" : "none";
     }
 
 
@@ -290,7 +282,6 @@ createSkeletonCards();
 async function updateInfoBubbles() {
     const activeCountBubble = document.getElementById("active-count");
     const totalPlayersBubble = document.getElementById("total-count");
-    const totalMoneyBubble = document.getElementById("total-money");
 
     try {
         const response = await fetch("/api/players_misc");
@@ -303,8 +294,6 @@ async function updateInfoBubbles() {
 
         activeCountBubble.textContent = data.active_players.toLocaleString();
         totalPlayersBubble.textContent = data.total_players.toLocaleString();
-        totalMoneyBubble.textContent = `$${data.total_money.toLocaleString()}`;
-
     } catch (error) {
         console.error("Failed to fetch player statistics:", error);
     }
@@ -314,8 +303,7 @@ setInterval(updateInfoBubbles, updateRate);
 
 
 // --- Helpers ---
-function formatDuration(ms) {
-    const seconds = Math.floor(ms / 1000);
+function formatDuration(seconds) {
     const minutes = Math.floor(seconds / 60);
     const hours = Math.floor(minutes / 60);
     const days = Math.floor(hours / 24);
@@ -340,7 +328,7 @@ function getStatusText(player) {
             return `AFK for ${formatDuration(player.afk_duration)}`;
 
         case "offline":
-            return `Last online ${formatDuration(Date.now() - player.last_online)} ago`;
+            return `Last online ${formatDuration(Date.now() / 1000 - player.last_online)} ago`;
 
         default:
             return "Unknown status";
@@ -353,10 +341,6 @@ function getStatusColor(player) {
         case "afk": return "yellow";
         default: return "off";
     }
-}
-
-function normalizeName(name) {
-    return name ? name.replace(/_/g, " ") : null;
 }
 
 function removeSkeletonCards() {

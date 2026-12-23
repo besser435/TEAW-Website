@@ -189,10 +189,8 @@ function messageBolder(message, messageType) {
 }
 
 
-function formatEpochTime(epochTime) {
-    const now = Date.now();
-    const diffInMs = now - epochTime;
-    const diffInSeconds = Math.floor(diffInMs / 1000);
+function formatEpochTime(epochSeconds) {
+    const diffInSeconds = Math.floor(Date.now() / 1000) - epochSeconds;
 
     if (diffInSeconds < 60) {
         return "Now";
@@ -208,8 +206,7 @@ function formatEpochTime(epochTime) {
         return `${diffInHours}h`;
     }
 
-    const date = new Date(epochTime);
-    return date.toISOString().split("T")[0];
+    return new Date(epochSeconds * 1000).toLocaleDateString();
 }
 
 function onLoadAddFakeMessages() {   // Takes a while to populate the cards, so add some placeholders on page load
@@ -305,7 +302,7 @@ function addMessage(messageObj) {
     let timestamp = document.createElement("div");
     timestamp.className = "timestamp";
     timestamp.innerHTML = messageObj.formatted_timestamp;
-    timestamp.title = new Date(messageObj.epoch_timestamp).toLocaleString();
+    timestamp.title = new Date(messageObj.epoch_timestamp * 1000).toLocaleString();
     messageContainer.appendChild(timestamp);
     timestamp.setAttribute("data-epoch-timestamp", messageObj.epoch_timestamp); // For updating timestamps later
 

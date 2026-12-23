@@ -1,8 +1,6 @@
 import os
 import subprocess
 import sys
-import atexit
-import signal
 import socket
 from flask import Flask
 from flask_cors import CORS
@@ -18,7 +16,6 @@ from config import log
 log.info("---- Starting TEAW Webserver ----")
 
 app = Flask(__name__, template_folder="html", static_folder="")  # Tell Flask `static` is the current directory
-CORS(app, resources={r"/*": {"origins": "https://usa-industries.net"}})
 
 # Register blueprints
 app.register_blueprint(template_routes)
@@ -83,4 +80,4 @@ if __name__ == "__main__":
 
     # Run in debug mode if this file is being run.
     # Otherwise run `app` from a WSGI server.
-    app.run(debug=True, host=host_ip, port=1851)
+    app.run(debug=True, host=host_ip, port=1852)
