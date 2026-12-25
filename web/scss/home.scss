@@ -34,13 +34,12 @@
 #resource-buttons {
     display: flex;
     flex-direction: row;
-    gap: 8px;
+    gap: 0.5em;
     margin-bottom: 8px;
 
     .home-link {
         background-color: $bg;
         border: $border;
-        border-bottom-width: 4px;
 
         border-radius: $radius-m;
         padding: 48px 32px;
@@ -89,22 +88,21 @@
 }
 
 #gallery {
+    $padding: 1em;
+    
     overflow: auto;
     white-space: nowrap;
-    padding: 1em 0.7em;
-    margin: -1em;
+    padding: $padding;
+
+    // We expand the gallery, so .container needs to shrink
+    margin-left: -$padding;
+    margin-bottom: -$padding;   
 
     img {
+        margin-right: 0.5em;
         max-height: 20em;
         max-width: 95%;
         border-radius: $radius-s;
-        transition: $transition;
-
-        &:hover {
-            z-index: 100;
-            transform: scale(1.02);
-            box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.2);
-        }
     }
 }
 

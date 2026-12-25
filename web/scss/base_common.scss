@@ -163,13 +163,18 @@
 }
 
 /* Image modals */
-.modal-image {  // Img that can be expanded
+.modal-image {
     cursor: pointer;
-    user-select: none;
-    -webkit-user-drag: none;
+    transition: $transition;
 }
 
-#image-modal {
+.modal-image:hover {
+    z-index: 100;
+    transform: scale(1.02);
+    box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.2);
+}
+
+#image-modal-container {
     padding: 0;
     background: transparent;
     max-width: 95vw;

@@ -104,15 +104,17 @@ function hamburgerNav() {
 
 
 // Image modals
-const modal = document.getElementById("image-modal");
+const modal = document.getElementById("image-modal-container");
 const modalImg = document.getElementById("modal-img");
 
-document.querySelectorAll(".modal-image").forEach(img => {
-    img.addEventListener("click", () => {
-        modalImg.src = img.src;
-        modalImg.alt = img.alt;
-        modal.showModal();
-    });
+document.addEventListener("click", event => {
+    const img = event.target.closest("img.modal-image");
+
+    if (!img || !document.contains(img)) return;
+
+    modalImg.src = img.src;
+    modalImg.alt = img.alt;
+    modal.showModal();
 });
 
 modal.addEventListener("click", event => {
