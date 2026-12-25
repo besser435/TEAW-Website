@@ -101,3 +101,22 @@ function hamburgerNav() {
     const navbar = document.getElementById("navbar");
     navbar.classList.toggle("nav-open");
 }
+
+
+// Image modals
+const modal = document.getElementById("image-modal");
+const modalImg = document.getElementById("modal-img");
+
+document.querySelectorAll(".modal-image").forEach(img => {
+    img.addEventListener("click", () => {
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        modal.showModal();
+    });
+});
+
+modal.addEventListener("click", event => {
+    if (event.button === 0) {
+        modal.close();
+    }
+});

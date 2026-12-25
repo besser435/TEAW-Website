@@ -4,7 +4,7 @@
         <title>{% block title %}TEAW{% endblock %}</title>
 
         <!-- Favicon handled in base.js -->
-        <link id="favicon" rel="icon" type="image/svg+xml" href="/imgs/favicon.png">
+        <link id="favicon" rel="icon" type="image/svg+xml" href="/imgs/branding/favicon.png">
 
         <!-- Preload important stuff -->
         <link rel="preload" href="/css/base_template.css" as="style">
@@ -97,6 +97,11 @@
                 <a href="https://github.com/besser435/TEAW-Website" target="_blank"><img src="/imgs/github_mark.svg" height="23" alt="Website GitHub link"></a>
             </div>
         </footer>
+
+        <!-- Common expandable image modal -->
+        <dialog id="image-modal">
+            <img id="modal-img">
+        </dialog>
     </body>
 
     <script src="/js/base.js"></script>

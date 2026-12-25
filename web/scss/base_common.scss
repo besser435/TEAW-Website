@@ -161,3 +161,43 @@
     font-feature-settings: "tnum";
     font-variant-numeric: tabular-nums;
 }
+
+/* Image modals */
+.modal-image {  // Img that can be expanded
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+#image-modal {
+    padding: 0;
+    background: transparent;
+    max-width: 95vw;
+    max-height: 95vh;
+    overflow: visible;
+    cursor: pointer;
+
+    img {
+        display: block;
+        max-width: 95vw;
+        max-height: 90vh;
+        object-fit: contain;
+        border-radius: $radius-s;
+    }
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+    }
+
+    // Hides the browser's ugly selector outline thing
+    outline: 0 !important;
+    border: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+// Prevents scrolling on the background page when modal is expand
+html:has(#image-modal[open]) {  
+    overflow: hidden;
+}
+
