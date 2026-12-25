@@ -23,7 +23,7 @@
     border-radius: 18px;
     overflow: hidden;
 
-    padding: 10px;
+    padding: 1em;
     box-sizing: border-box;
 
     .photo-image {
@@ -55,6 +55,10 @@
             text-overflow: ellipsis;
         }
     }
+}
+
+.modal-image:hover {
+    transform: scale(1.01) !important;  // 1.02 was a bit too much here
 }
 
 @media (max-width: 950px) {
