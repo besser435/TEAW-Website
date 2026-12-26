@@ -10,5 +10,68 @@
         "photo_date": "2024-08-08",
         "photographer": "MlgEpicCar",
         "img_src": "Mlolu_Wedding_Venue_2024-8-8.png"
-    }
+    },
+    {
+        "photo_title": "The sun sets on Denmark",
+        "photo_date": "2025-01-23",
+        "photographer": "BluesRains",
+        "img_src": "The_sun_sets_on_Denmark_2025-01-23.png"
+    },
+    {
+        "photo_title": "Palace of Gyptios",
+        "photo_date": "2025-01-23",
+        "photographer": "BluesRains",
+        "img_src": "Palace_of_Gyptios_2025-01-23.png"
+    },
+    {
+        "photo_title": "Meth lab nearing completion",
+        "photo_date": "2023-04-09",
+        "photographer": "josamo8",
+        "img_src": "Meth_lab_nearing_completion_2023-04-09.png"
+    },
+    {
+        "photo_title": "Carthage City",
+        "photo_date": "2024-01-29",
+        "photographer": "debuggyo",
+        "img_src": "Carthage_City_2024-01-29.png"
+    },
+    {
+        "photo_title": "Early Gibraltar",
+        "photo_date": "2023-03-28",
+        "photographer": "MlgEpicCar",
+        "img_src": "Early_Gibraltar_2023-03-28.png"
+    },
+    {
+
+        "photo_title": "First Giberal Theft",
+        "photo_date": "2023-03-27",
+        "photographer": "MlgEpicCar",
+        "img_src": "First_Giberal_Theft_2023-03-27.jpeg"
+    },
+    {
+
+        "photo_title": "Madrid\u2019s Towers",
+        "photo_date": "2024-02-11",
+        "photographer": "MlgEpicCar",
+        "img_src": "Madrid\u2019s_Towers_2024-02-11.png"
+    },
+    {
+
+        "photo_title": "Vancouver House",
+        "photo_date": "2024-12-20",
+        "photographer": "MlgEpicCar",
+        "img_src": "Vancouver_House_2024-12-20.png"
+    },
+{
+    "photo_title": "Aerial Shot",
+    "photo_date": "2026-03-16",
+    "photographer": "LLHammer34",
+    "img_src": "Aerial_Shot_2026-03-16.png"
+},
+{
+    "photo_title": "MlgMoth Wedding",
+    "photo_date": "2025-07-01",
+    "photographer": "Startshow",
+    "img_src": "MlgMoth_Wedding_2025-07-01.png"
+}
 ]
