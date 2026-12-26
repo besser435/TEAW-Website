@@ -69,6 +69,8 @@ class Party {
             if (!this.anchor_claims_json?.trim()) return;
 
             const anchors = JSON.parse(this.anchor_claims_json);
+            if (!anchors.length) return;
+
             const anchor = anchors[0];
 
             const x = anchor.x;
@@ -77,7 +79,7 @@ class Party {
 
             const distance = 200;
             window.open(
-                `https:/map.toendallwars.org/#teaw_v5:${x}:${y}:${z}:${distance}:0:0:0:0:perspective`,
+                `https://map.toendallwars.org/#teaw_5:${x}:${y}:${z}:${distance}:0:0:0:0:perspective`,
                 "_blank"
             );
         });
