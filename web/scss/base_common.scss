@@ -137,10 +137,9 @@
 }
 
 /* Highlight text for searches */
-.highlight {
+::highlight(search-highlight) {
     background-color: yellow;
     color: black;
-    font-weight: bold;
 }
 
 .search-not-found-msg {
@@ -162,3 +161,48 @@
     font-feature-settings: "tnum";
     font-variant-numeric: tabular-nums;
 }
+
+/* Image modals */
+.modal-image {
+    cursor: pointer;
+    transition: $transition;
+}
+
+.modal-image:hover {
+    z-index: 100;
+    transform: scale(1.02);
+    box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.2);
+}
+
+#image-modal-container {
+    padding: 0;
+    background: transparent;
+    max-width: 95vw;
+    max-height: 95vh;
+    overflow: visible;
+    cursor: pointer;
+
+    img {
+        display: block;
+        max-width: 95vw;
+        max-height: 90vh;
+        object-fit: contain;
+        border-radius: $radius-s;
+    }
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+    }
+
+    // Hides the browser's ugly selector outline thing
+    outline: 0 !important;
+    border: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+// Prevents scrolling on the background page when modal is expand
+html:has(#image-modal[open]) {  
+    overflow: hidden;
+}
+

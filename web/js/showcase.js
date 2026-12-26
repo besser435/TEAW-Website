@@ -27,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 photoImage.src = `/api/showcase_img/${item.img_src}`;
                 photoImage.alt = item.photo_title;
                 photoImage.className = "photo-image";
+                photoImage.classList.add("modal-image");
 
                 // Info
                 const photoInfo = document.createElement("div");

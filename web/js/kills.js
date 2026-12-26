@@ -127,10 +127,8 @@ function getPlayerSkin(uuid) {
     return playerSkin;
 }
 
-function formatEpochTime(epochTime) {
-    const now = Date.now();
-    const diffInMs = now - epochTime;
-    const diffInSeconds = Math.floor(diffInMs / 1000);
+function formatEpochTime(epochSeconds) {
+    const diffInSeconds = Math.floor(Date.now() / 1000) - epochSeconds;
 
     if (diffInSeconds < 60) {
         return "Now";
@@ -150,26 +148,26 @@ function formatEpochTime(epochTime) {
             : `${diffInHours} hours ago`;
     }
 
-    return new Date(epochTime).toLocaleDateString()
+    return new Date(epochSeconds * 1000).toLocaleDateString();
 }
 
 function getWeaponImgObj(weapon_json) {
+    const weaponData = JSON.parse(weapon_json);
+    const [namespace, itemId] = weaponData.type.split(":");
+
     const weaponImg = document.createElement("img");
     weaponImg.className = "weapon-img";
-    
-    const weaponData = JSON.parse(weapon_json);
-    const itemImg = `https://assets.mcasset.cloud/1.21.11/assets/minecraft/textures/item/${weaponData.type}.png`;
 
-    const placeholder =     'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>';
-    const airPlaceholder =  'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>';
-    // Change air image later to something like a fist
+    const itemImg = `https://assets.mcasset.cloud/26.4/assets/${namespace}/textures/item/${itemId}.png`;
+    const placeholder = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>';
+    const isAir = weaponData.type === "minecraft:air";
 
-    weaponImg.src = (weaponData.type === "air") ? airPlaceholder : itemImg;
+    weaponImg.src = isAir ? placeholder : itemImg;
     weaponImg.alt = formatItemName(weaponData.type);
 
     // Fallback
     weaponImg.onerror = () => {
-        weaponImg.src = (weaponData.type === "air") ? airPlaceholder : placeholder;
+        weaponImg.src = placeholder;
     };
 
     // Tooltip events
@@ -299,7 +297,7 @@ function addKill(killObj) {
     let timestamp = document.createElement("p");
     timestamp.className = "timestamp";
     timestamp.innerHTML = killObj.formatted_timestamp;
-    timestamp.title = new Date(killObj.epoch_timestamp).toLocaleString();
+    timestamp.title = new Date(killObj.epoch_timestamp * 1000).toLocaleString();
     timestamp.setAttribute("data-epoch-timestamp", killObj.epoch_timestamp); // For updating timestamps later
     killInfoDiv.appendChild(timestamp);
 
@@ -447,10 +445,10 @@ function moveTooltip(event) {
 
 // --- Format helpers ---
 function formatItemName(type) {
-    return type.replace(/_/g, " ")
-               .split(" ")
-               .map(w => w[0].toUpperCase() + w.slice(1))
-               .join(" ");
+    return type
+        .split(":").pop()
+        .replace(/_/g, " ")
+        .replace(/\b\w/g, char => char.toUpperCase());
 }
 
 function formatEnchant(enchant) {

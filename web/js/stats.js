@@ -22,7 +22,11 @@ async function fetchLeaderboard() {
 
         let response;
         if (statType === "0") {
-            response = await fetch(`/api/get_general_leaderboard/${stat.value}`);
+            const [category, statKey] = stat.value.split("/");
+
+            response = await fetch(
+                `/api/get_general_leaderboard/${encodeURIComponent(category)}/${encodeURIComponent(statKey)}`
+            );
         } else if (statType === "1") {
             response = await fetch(`/api/get_custom_stat/${stat.value}`);
         }

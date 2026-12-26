@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Parties - TEAW{% endblock %}
+{% block content %}
+
+<div class="header">
+    <h1>Parties</h1>
+
+    <div class="separator"></div>
+    <h2>Sort by:</h2>
+    <select id="sort-select">
+        <option value="a-z">A to Z</option>
+        <!-- <option value="active-a-z">Active First</option> -->
+        <option value="old-new">Oldest First</option>
+        <option value="new-old">Newest first</option>
+    </select>
+
+    <input class="search" type="text" id="party-search" autocomplete="off" spellcheck="false" placeholder="&#x1F50D; Search">
+</div>
+
+<div class="container-grid">
+    <div class="search-not-found-msg" id="no-parties-found" style="display: none;">Your search did not match any parties</div>
+</div>
+
+<div class="info-bubble-container">
+    <!-- <div class="info-bubble" title="A party is considered active if at least 30% of its members have logged on in the last 14 days.">
+        <b><span id="active-parties" class="mono-font">00</span></b> Active parties
+    </div> -->
+
+    <div class="info-bubble"><b>
+        <span id="total-parties" class="mono-font">00</span></b> Total parties
+    </div>
+</div>
+
+<template id="party-card-template">
+    <div class="card-container">
+        <div class="color-pill"></div>
+
+        <div class="card-details">
+            <h2 class="party-name"></h2>
+
+            <p class="party-owner">
+                <b>Owner: </b><span></span>
+            </p>
+
+            <p class="party-founded">
+                <b>Founded: </b><span></span>
+            </p>
+
+            <p class="party-claims">
+                <b>Claims: </b><span></span>
+            </p>
+        </div>
+    </div>
+</template>
+
+<link rel="stylesheet" type="text/css" href="/css/players-parties_common.css">
+<link rel="stylesheet" type="text/css" href="/css/parties.css">
+<script src="/js/parties.js"></script>
+
+{% endblock %}

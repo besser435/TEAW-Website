@@ -14,8 +14,6 @@ client = discord.Client(intents=intents)
 
 # Track stale alerts so they only fire once until reset
 alerted = {
-    "chat": False,
-    "players": False,
     "status": False,
     "server": False
 }
@@ -31,39 +29,15 @@ async def check_status():
                     if resp.status == 200:
                         data = await resp.json()
 
-                        chat_age = data.get("last_chat_update_age", 999999) # NOTE API returns age in minutes!
-                        players_age = data.get("last_players_update_age", 999999)
                         status = data.get("status", "stale")
 
-                        print(f"Chat age: {chat_age}, Players age: {players_age}, Status: {status} at {datetime.datetime.now()}")
-
-                        # Chat stale
-                        if chat_age > 4:
-                            if not alerted["chat"]:
-                                await channel.send(
-                                    f"⚠️ Chat updates are stale ({chat_age} minutes old) <@232014294303113216> (restart script, will not self reset)"
-                                )
-                                alerted["chat"] = True
-                                print(f"Chat age alert sent: {chat_age} minutes")
-                        else:
-                            alerted["chat"] = False
-
-                        # Players stale
-                        if players_age > 4:
-                            if not alerted["players"]:
-                                await channel.send(
-                                    f"⚠️ Player updates are stale ({players_age} minutes old) <@232014294303113216> (restart script, will not self reset)"
-                                )
-                                alerted["players"] = True
-                                print(f"Players age alert sent: {players_age} minutes")
-                        else:
-                            alerted["players"] = False
+                        print(f"Status: {status} at {datetime.datetime.now()}")
 
                         # Status bad
                         if status != "ok":
                             if not alerted["status"]:
                                 await channel.send(
-                                    f"❌ Status is `{status}`. Stats updater may be down too. <@232014294303113216> (restart script, will not self reset)"
+                                    f"❌ Status is `{status}`. <@232014294303113216> (restart script, will not self reset)"
                                 )
                                 alerted["status"] = True
                                 print(f"Status alert sent: {status}")
