@@ -221,9 +221,23 @@ function renderPlayerOrder() {
         );
     } else {
         sortedPlayers.sort((a, b) => {
-            if (a.status === "online" && b.status !== "online") return -1;
-            if (a.status !== "online" && b.status === "online") return 1;
+            const aOnline = a.status !== "offline";
+            const bOnline = b.status !== "offline";
 
+            // Online and AFK players come before offline players
+            if (aOnline !== bOnline) {
+                return aOnline ? -1 : 1;
+            }
+
+            if (aOnline) {
+                // Most recently joined first
+                const aJoinTime = a.last_online - a.online_duration;
+                const bJoinTime = b.last_online - b.online_duration;
+
+                return bJoinTime - aJoinTime;
+            }
+
+            // Most recently online first
             return b.last_online - a.last_online;
         });
     }
