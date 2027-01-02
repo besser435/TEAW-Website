@@ -93,18 +93,7 @@ def get_all_players():
                     SELECT 1
                     FROM json_each(op.members_json)
                     WHERE value = p.uuid
-                )
-                ORDER BY
-                    CASE 
-                        WHEN p.online_duration > 0 AND p.afk_duration = 0 THEN 1
-                        WHEN p.online_duration > 0 AND p.afk_duration > 0 THEN 2
-                        ELSE 3
-                    END,
-                    CASE 
-                        WHEN p.online_duration > 0 AND p.afk_duration = 0 THEN -p.online_duration
-                        ELSE p.last_online
-                    END DESC
-            """)
+                )""")
             players = [dict(row) for row in cursor.fetchall()]
 
         return jsonify(players), 200
